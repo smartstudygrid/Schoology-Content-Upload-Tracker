@@ -57,7 +57,7 @@ tbody tr:hover{background:#f8fafc}
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <button class="btn btn-dark" onclick="openAddTeacherModal()">＋ Add Teacher</button>
-      <details id="more-menu" class="relative">
+      <details id="more-menu" class="relative dd">
         <summary class="btn btn-dark">⋯ More</summary>
         <div class="menu">
           <button onclick="exportJsonBackup()">⬇ Export backup (.json)</button>
@@ -67,8 +67,12 @@ tbody tr:hover{background:#f8fafc}
         </div>
       </details>
       <input type="file" id="json-import-input" accept=".json,application/json" class="hidden" onchange="handleJsonImport(event)">
-      <button id="download-lg-btn" class="btn btn-blue" onclick="downloadGroupReport('LG')">⬇ <span id="download-lg-text">LG Report (PNG)</span></button>
-      <button id="download-mghg-btn" class="btn btn-green" onclick="downloadGroupReport('MG/HG')">⬇ <span id="download-mghg-text">MG/HG Report (PNG)</span></button>
+      <details class="relative dd"><summary class="btn btn-blue">⬇ LG Reports</summary><div class="menu">
+        <button onclick="downloadGroupReport('LG','completed')">✓ Completed (PNG)</button>
+        <button onclick="downloadGroupReport('LG','pending')">Not Uploaded / Needs Editing (PNG)</button></div></details>
+      <details class="relative dd"><summary class="btn btn-green">⬇ MG/HG Reports</summary><div class="menu">
+        <button onclick="downloadGroupReport('MG/HG','completed')">✓ Completed (PNG)</button>
+        <button onclick="downloadGroupReport('MG/HG','pending')">Not Uploaded / Needs Editing (PNG)</button></div></details>
     </div>
   </div>
 </header>
@@ -302,7 +306,7 @@ function renderTable(){
 
 const find = id => state.staff.find(t=>t.id===id);
 function toggleTeacherGrade(id){ const t=find(id); if(!t) return; t.gradeGroup = t.gradeGroup==='LG'?'MG/HG':'LG'; saveState(); renderTable(); showToast(`${t.name} moved to ${t.gradeGroup}`); }
-function setTeacherStatus(id,s){ const t=find(id); if(!t) return; t.status=s; if(s==='needs-editing') t.noteOpen=true; saveState(); renderTable(); }
+function setTeacherStatus(id,s){ const t=find(id); if(!t) return; t.status=s; if(s==='needs-editing') t.noteOpen=true; if(s==='completed'){ t.notes=''; t.noteOpen=false; } saveState(); renderTable(); }
 function updateTeacherNotes(id,v){ const t=find(id); if(t){ t.notes=v; saveState(); } }
 function appendQuickFeedback(id,i){ const t=find(id); if(!t) return; const text=QUICK_CHIPS[i].text, cur=(t.notes||"").trim(); if(!cur.includes(text)) t.notes = cur?`${cur}\n• ${text}`:`• ${text}`; t.noteOpen=true; saveState(); renderTable(); }
 function toggleNoteBox(id){ const t=find(id); if(t){ t.noteOpen=true; saveState(); renderTable(); } }
@@ -375,45 +379,49 @@ function handleJsonImport(ev){
 }
 
 /* ---------- PNG report (no pill shapes: plain text, fixed line-heights, so html2canvas aligns correctly) ---------- */
-function downloadGroupReport(group){
-  const isLG=group==='LG';
-  const btn=$(isLG?'download-lg-btn':'download-mghg-btn'), btnText=$(isLG?'download-lg-text':'download-mghg-text');
-  const label=isLG?'LG Report (PNG)':'MG/HG Report (PNG)';
-  const staff=state.staff.filter(s=>s.gradeGroup===group);
-  if(!staff.length){ showToast(`No teachers assigned to ${group}.`); return; }
-  btn.disabled=true; btnText.textContent=`Rendering ${group}…`;
+let rendering=false;
+function downloadGroupReport(group,kind){
+  if(rendering) return;
+  const isDone=kind==='completed', isLG=group==='LG';
+  const all=state.staff.filter(x=>x.status!==undefined&&x.gradeGroup===group);
+  const order={'needs-editing':0,'not-uploaded':1,'completed':2};
+  const staff=all.filter(x=>isDone?x.status==='completed':x.status!=='completed').sort((x,y)=>order[x.status]-order[y.status]);
+  if(!staff.length){ showToast(isDone?`No completed teachers in ${group} yet.`:`Everyone in ${group} is completed — nothing pending.`); return; }
+  rendering=true; showToast(`Rendering ${group} ${isDone?'completed':'pending'} report…`);
 
-  const total=staff.length, cnt=k=>staff.filter(s=>s.status===k).length;
+  const total=all.length, cnt=k=>all.filter(x=>x.status===k).length;
   const c=cnt('completed'), u=cnt('not-uploaded'), e=cnt('needs-editing'), p=x=>Math.round(x/total*100);
   const accent=isLG?'#7dd3fc':'#6ee7b7';
   const FONT="'Plus Jakarta Sans','Inter',sans-serif";
-
-  const kpi=(name,val,pct,col,tone)=>`<div style="background:rgba(255,255,255,0.09);border-top:4px solid ${col};border-radius:10px;padding:12px 14px;">
+  const kpi=(name,val,pct,col,tone)=>`<div style="background:rgba(255,255,255,0.09);border-top:4px solid ${col};border-radius:10px;padding:10px 14px;">
       <div style="font-size:12px;line-height:16px;font-weight:700;color:${tone};">${name}</div>
-      <div style="font-family:${FONT};font-size:30px;line-height:36px;font-weight:800;color:#fff;margin-top:4px;">${val}</div>
+      <div style="font-family:${FONT};font-size:28px;line-height:34px;font-weight:800;color:#fff;margin-top:3px;">${val}</div>
       <div style="font-size:12px;line-height:16px;font-weight:600;color:${tone};">${pct}%</div></div>`;
+  const kpis=isDone
+    ? kpi('Total '+esc(group),total,100,'#cbd5e1','#cbd5e1')+kpi('Completed',c,p(c),'#34d399','#6ee7b7')
+    : kpi('Total '+esc(group),total,100,'#cbd5e1','#cbd5e1')+kpi('Not Uploaded',u,p(u),'#fbbf24','#fcd34d')+kpi('Needs Editing',e,p(e),'#fb7185','#fda4af');
 
   const cards=staff.map((t,i)=>{
-    const m=STATUS[t.status]||STATUS['not-uploaded'], note=(t.notes||'').trim();
+    const m=STATUS[t.status], note=(t.notes||'').trim();
     const showMail=t.email&&t.email.toLowerCase()!==GENERIC_EMAIL;
-    const detail=[t.eNumber?`<b style="color:#334155;">${esc(t.eNumber)}</b>`:'',showMail?esc(t.email):''].filter(Boolean).join('&nbsp;&nbsp;·&nbsp;&nbsp;');
-    return `<div style="background:${m.bg};border:1px solid ${m.border};border-left:6px solid ${m.stripe};border-radius:12px;padding:14px 16px;box-sizing:border-box;">
+    const detail=[t.eNumber?`<b style="color:#334155;">${esc(t.eNumber)}</b>`:'',showMail&&!isDone?esc(t.email):''].filter(Boolean).join('&nbsp;&nbsp;·&nbsp;&nbsp;');
+    return `<div style="background:${m.bg};border:1px solid ${m.border};border-left:6px solid ${m.stripe};border-radius:12px;padding:${isDone?'11px 13px':'14px 16px'};box-sizing:border-box;">
       <div style="font-size:11px;line-height:14px;font-weight:700;letter-spacing:0.06em;color:#94a3b8;">${String(i+1).padStart(2,'0')}</div>
-      <div style="font-family:${FONT};font-size:16px;line-height:21px;font-weight:800;color:#0f172a;margin-top:2px;">${esc(t.name)}</div>
+      <div style="font-family:${FONT};font-size:${isDone?'14.5px':'16px'};line-height:${isDone?'19px':'21px'};font-weight:800;color:#0f172a;margin-top:2px;">${esc(t.name)}</div>
       <div style="font-size:12px;line-height:16px;color:#64748b;margin-top:3px;word-break:break-all;">${detail}</div>
-      <div style="margin-top:10px;padding-top:9px;border-top:1px solid ${m.border};font-size:13px;line-height:18px;font-weight:800;color:${m.color};"><span style="font-size:11px;">●</span>&nbsp;&nbsp;${m.label}</div>
-      ${note?`<div style="margin-top:9px;padding:9px 11px;border-radius:8px;background:#fff;border:1px solid ${m.border};font-size:12.5px;line-height:18px;color:#1e293b;white-space:pre-wrap;">${esc(note)}</div>`:''}
+      ${isDone?'':`<div style="margin-top:10px;padding-top:9px;border-top:1px solid ${m.border};font-size:13px;line-height:18px;font-weight:800;color:${m.color};"><span style="font-size:11px;">●</span>&nbsp;&nbsp;${m.label}</div>`}
+      ${note&&!isDone?`<div style="margin-top:9px;padding:9px 11px;border-radius:8px;background:#fff;border:1px solid ${m.border};font-size:12.5px;line-height:18px;color:#1e293b;white-space:pre-wrap;">${esc(note)}</div>`:''}
     </div>`;
   }).join('');
 
   const stage=$('export-stage');
   stage.innerHTML=`<div id="compact-infographic" style="width:760px;background:#f8fafc;font-family:'Inter',sans-serif;color:#0f172a;">
-    <div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 58%,#064e3b 100%);color:#fff;padding:26px 28px 22px;">
+    <div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 58%,#064e3b 100%);color:#fff;padding:24px 28px 20px;">
       <div style="display:flex;justify-content:space-between;gap:20px;">
         <div style="flex:1;">
-          <div style="font-size:11px;line-height:14px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:${accent};">English Department &nbsp;·&nbsp; ${isLG?'LG • Lower Grades':'MG / HG • Middle &amp; High Grades'}</div>
-          <div style="font-family:${FONT};font-size:25px;line-height:32px;font-weight:800;margin-top:8px;">${esc(state.auditTitle)}</div>
-          <div style="font-size:12.5px;line-height:18px;color:#cbd5e1;margin-top:4px;">Folder naming • Course location • Publish &amp; unpublish dates</div>
+          <div style="font-size:11px;line-height:14px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:${accent};">English Dept &nbsp;·&nbsp; ${isLG?'LG • Lower Grades':'MG / HG • Middle &amp; High Grades'} &nbsp;·&nbsp; ${isDone?'Completed':'Action Required'}</div>
+          <div style="font-family:${FONT};font-size:24px;line-height:31px;font-weight:800;margin-top:8px;">${esc(state.auditTitle)}</div>
+          <div style="font-size:12.5px;line-height:18px;color:#cbd5e1;margin-top:4px;">${isDone?'Folder, course location &amp; dates verified':'Not uploaded or needs editing — please act on the notes below'}</div>
         </div>
         <div style="text-align:right;flex-shrink:0;border-left:2px solid rgba(255,255,255,0.18);padding-left:18px;">
           <div style="font-size:10.5px;line-height:14px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:${accent};">Reviewed by</div>
@@ -422,31 +430,29 @@ function downloadGroupReport(group){
           <div style="font-size:11.5px;line-height:16px;color:#94a3b8;margin-top:4px;">${esc($('report-date').textContent)}</div>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;">
-        ${kpi('Total '+esc(group),total,100,'#cbd5e1','#cbd5e1')}${kpi('Completed',c,p(c),'#34d399','#6ee7b7')}${kpi('Not Uploaded',u,p(u),'#fbbf24','#fcd34d')}${kpi('Needs Editing',e,p(e),'#fb7185','#fda4af')}
-      </div>
-      <div style="display:flex;height:10px;margin-top:16px;border-radius:9999px;overflow:hidden;background:rgba(2,6,23,0.55);">
+      <div style="display:grid;grid-template-columns:repeat(${isDone?2:3},1fr);gap:12px;margin-top:18px;">${kpis}</div>
+      <div style="display:flex;height:10px;margin-top:14px;border-radius:9999px;overflow:hidden;background:rgba(2,6,23,0.55);">
         <div style="width:${p(c)}%;background:#34d399;"></div><div style="width:${p(e)}%;background:#fb7185;"></div><div style="width:${p(u)}%;background:#fbbf24;"></div>
       </div>
     </div>
-    <div style="padding:20px 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start;">${cards}</div>
-    <div style="background:#f1f5f9;border-top:1px solid #e2e8f0;padding:12px 26px;display:flex;justify-content:space-between;font-size:11.5px;line-height:16px;color:#64748b;">
+    <div style="padding:18px 22px;display:grid;grid-template-columns:repeat(${isDone?3:2},1fr);gap:12px;align-items:start;">${cards}</div>
+    <div style="background:#f1f5f9;border-top:1px solid #e2e8f0;padding:11px 26px;display:flex;justify-content:space-between;font-size:11.5px;line-height:16px;color:#64748b;">
       <div style="font-weight:700;"><span style="color:#10b981;">●</span> Completed &nbsp;&nbsp; <span style="color:#f59e0b;">●</span> Not Uploaded &nbsp;&nbsp; <span style="color:#f43f5e;">●</span> Needs Editing</div>
       <div style="font-weight:600;">English Dept. QA • AIS (${esc(group)})</div>
     </div>
   </div>`;
 
-  const done=()=>{ stage.innerHTML=""; btn.disabled=false; btnText.textContent=label; };
+  const done=()=>{ stage.innerHTML=""; rendering=false; };
   const ready=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
   ready.then(()=>new Promise(r=>setTimeout(r,90))).then(()=>html2canvas($('compact-infographic'),{scale:2.2,useCORS:true,backgroundColor:"#f8fafc",logging:false}))
   .then(canvas=>{
-    const slug=s=>s.replace(/[^a-z0-9]+/gi,'_').replace(/^_|_$/g,'');
-    const a=document.createElement('a'); a.download=`Schoology_Audit_${slug(group)}_${slug(state.auditTitle)}_${new Date().toISOString().slice(0,10)}.png`;
-    a.href=canvas.toDataURL('image/png'); a.click(); done(); showToast(`${group} report downloaded!`);
+    const slug=x=>x.replace(/[^a-z0-9]+/gi,'_').replace(/^_|_$/g,'');
+    const a=document.createElement('a'); a.download=`Schoology_Audit_${slug(group)}_${isDone?'Completed':'Pending'}_${slug(state.auditTitle)}_${new Date().toISOString().slice(0,10)}.png`;
+    a.href=canvas.toDataURL('image/png'); a.click(); done(); showToast(`${group} ${isDone?'completed':'pending'} report downloaded!`);
   }).catch(err=>{ console.error(err); done(); showToast("Failed to generate PNG. Please try again.",'error'); });
 }
 
-document.addEventListener('click',e=>{ const d=$('more-menu'); if(d.open && (!d.contains(e.target)||e.target.closest('.menu button'))) d.removeAttribute('open'); });
+document.addEventListener('click',e=>{ document.querySelectorAll('details.dd[open]').forEach(d=>{ if(!d.contains(e.target)||e.target.closest('.menu button')) d.removeAttribute('open'); }); });
 window.addEventListener('DOMContentLoaded',()=>{
   $('report-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:'short',day:'numeric'});
   loadState(); renderTable();
