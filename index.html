@@ -480,29 +480,35 @@
     <div id="export-stage" aria-hidden="true" style="position: fixed; left: -10000px; top: 0; width: 800px; z-index: -1;"></div>
 
     <script>
-        // Default 21 Male Staff Members with E-Numbers & LG / MG/HG divisions from English Boys _ Girls Teachers staff Emails.xlsx
+        // Default 27 Male Staff Members with exact E-Numbers & LG / MG/HG divisions
         const DEFAULT_STAFF = [
-            { id: "staff-1", eNumber: "E3980", name: "Amanullah Khan", email: "amanullah@ais.sch.sa", gradeGroup: "MG/HG" },
-            { id: "staff-2", eNumber: "E3645", name: "Ahmed Elsaid Ibrahim", email: "a.elsaid@ais.sch.sa", gradeGroup: "LG" },
-            { id: "staff-3", eNumber: "E3436", name: "Farhat Ali Elmoursy", email: "f.elmoursy@ais.sch.sa", gradeGroup: "LG" },
-            { id: "staff-4", eNumber: "E3243", name: "Jameel Haider", email: "j.haider@ais.sch.sa", gradeGroup: "MG/HG" },
-            { id: "staff-5", eNumber: "E4124", name: "Mahmoud Nagah Gadou", email: "g.mahmoud@ais.sch.sa", gradeGroup: "LG" },
-            { id: "staff-6", eNumber: "E3580", name: "Mohamed Hussein Jama", email: "mohamed.h@ais.sch.sa", gradeGroup: "LG" },
-            { id: "staff-7", eNumber: "E3323", name: "Mujeeb Shazad Abdulmajeed", email: "m.shahzad@ais.sch.sa", gradeGroup: "MG/HG" },
-            { id: "staff-8", eNumber: "E3572", name: "Nur Abdulkadir Ali", email: "a.nur@ais.sch.sa", gradeGroup: "LG" },
-            { id: "staff-9", eNumber: "E3582", name: "Sadique Muncey", email: "sadique.k@ais.sch.sa", gradeGroup: "MG/HG" },
-            { id: "staff-10", eNumber: "E3958", name: "Shakeel Wael Saad", email: "s.saad@ais.sch.sa", gradeGroup: "LG" },
-            { id: "staff-11", eNumber: "E3484", name: "Yagh Yaa Abrahams", email: "y.abrahams@ais.sch.sa", gradeGroup: "MG/HG" },
-            { id: "staff-12", eNumber: "E3462", name: "Ahmed Barakat", email: "a.barakat@ais.sch.sa", gradeGroup: "LG" },
-            { id: "staff-13", eNumber: "E3793", name: "Ahmed Ali Abdurrahman", email: "a.abdurahman@ais.sch.sa", gradeGroup: "MG/HG" },
-            { id: "staff-14", eNumber: "E3442", name: "Amro Hassanain", email: "a.hassanain@ais.sch.sa", gradeGroup: "LG" },
-            { id: "staff-15", eNumber: "E3449", name: "Iheb Beni Alhabib Azouaoui", email: "l.azouaoui@ais.sch.sa", gradeGroup: "MG/HG" },
-            { id: "staff-16", eNumber: "E3368", name: "Mahmoud Ibrahim", email: "m.salama@ais.sch.sa", gradeGroup: "LG" },
-            { id: "staff-17", eNumber: "E3951", name: "Mohamed Hamdi Qarqaz", email: "m.qarqaz@ais.sch.sa", gradeGroup: "MG/HG" },
-            { id: "staff-18", eNumber: "E3809", name: "Saeed Ahmad Rehmat", email: "s.rehmat@ais.sch.sa", gradeGroup: "MG/HG" },
-            { id: "staff-19", eNumber: "E4140", name: "Abul Hassan Hannan", email: "abul.hassan@ais.sch.sa", gradeGroup: "LG" },
-            { id: "staff-20", eNumber: "E3468", name: "Manzoer Ahmed Hassan", email: "m.hassan@ais.sch.sa", gradeGroup: "MG/HG" },
-            { id: "staff-21", eNumber: "E3576", name: "Abdulrahman Nasr", email: "amohamed@ais.sch.sa", gradeGroup: "MG/HG" }
+            { id: "staff-1", eNumber: "E6008", name: "Amanullah Khan", email: "amanullah@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-2", eNumber: "E20893", name: "Ahmed Elsaid Ibrahim", email: "a.elsaid@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-3", eNumber: "E20812", name: "Farhat Ali Elmoursy", email: "f.elmoursy@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-4", eNumber: "E20884", name: "Jameel Haider", email: "j.haider@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-5", eNumber: "E21022", name: "Mahmoud Nagah Gadou", email: "g.mahmoud@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-6", eNumber: "E20961", name: "Mohamed Hussein Jama", email: "mohamed.h@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-7", eNumber: "E20897", name: "Mujeeb Shahzad Abdulmajeed", email: "m.shahzad@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-8", eNumber: "E21012", name: "Nur Abdulkadir Ali", email: "a.nur@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-9", eNumber: "E20958", name: "Sadique Muncey", email: "sadique.k@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-10", eNumber: "E20052", name: "Shakeeb Wael Saad", email: "s.saad@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-11", eNumber: "E20816", name: "Yagh Yaa Abrahams", email: "y.abrahams@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-12", eNumber: "E6035", name: "Ahmed Barakat", email: "a.barakat@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-13", eNumber: "E5749", name: "Ahmed Ali Abdurrahman", email: "a.abdurahman@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-14", eNumber: "E21011", name: "Amro Hassanain", email: "a.hassanain@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-15", eNumber: "E6031", name: "Iheb Beni Alhabib Azouaoui", email: "l.azouaoui@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-16", eNumber: "E6037", name: "Mahmoud Ibrahim", email: "m.salama@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-17", eNumber: "E20804", name: "Mohammad Hamdi Qarqaz", email: "m.qarqaz@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-18", eNumber: "E21031", name: "Saeed Ahmad Rehmat", email: "s.rehmat@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-19", eNumber: "E21018", name: "Abul Hassan Hannan", email: "abul.hassan@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-20", eNumber: "E20862", name: "Manzoor Ahmed Hassan", email: "m.hassan@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-21", eNumber: "E6038", name: "Abdulrahman Nasr", email: "amohamed@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-22", eNumber: "E20435", name: "Ahmed Abubkr Alseddeek", email: "english.dept@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-23", eNumber: "E20279", name: "Kamel Sadek Elolimy", email: "english.dept@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-24", eNumber: "E6030", name: "Karim Gameel Salama", email: "english.dept@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-25", eNumber: "E20512", name: "Mohammed Sobhy Saifeldeen", email: "english.dept@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-26", eNumber: "E20993", name: "Syed Muhammad Sajid Siraj", email: "english.dept@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-27", eNumber: "E20960", name: "Sadiqullah Sharief", email: "english.dept@ais.sch.sa", gradeGroup: "LG" }
         ];
 
         // Quick-insert Schoology audit tags
@@ -535,36 +541,70 @@
             }
         }
 
-        // Load state from localStorage (with migration support and E-Number backfill)
+        // Load state from localStorage (with migration support, exact E-Number sync, and new staff backfill)
         function loadState() {
             try {
                 const savedV3 = localStorage.getItem(STORAGE_KEY);
                 if (savedV3) {
                     const parsed = JSON.parse(savedV3);
                     state.auditTitle = parsed.auditTitle || state.auditTitle;
-                    state.staff = Array.isArray(parsed.staff) && parsed.staff.length > 0
-                        ? parsed.staff.map((s, idx) => {
-                            const defaultMatch = DEFAULT_STAFF.find(d => d.email.toLowerCase() === (s.email || "").toLowerCase()) || DEFAULT_STAFF[idx];
+                    if (Array.isArray(parsed.staff) && parsed.staff.length > 0) {
+                        const synced = parsed.staff.map((s) => {
+                            const defaultMatch = DEFAULT_STAFF.find(d => d.id === s.id)
+                                || DEFAULT_STAFF.find(d => d.email !== "english.dept@ais.sch.sa" && d.email.toLowerCase() === (s.email || "").toLowerCase())
+                                || DEFAULT_STAFF.find(d => d.name.toLowerCase() === (s.name || "").toLowerCase());
+
                             return {
                                 ...s,
-                                eNumber: s.eNumber || (defaultMatch ? defaultMatch.eNumber : ""),
+                                eNumber: defaultMatch ? defaultMatch.eNumber : (s.eNumber || "").toUpperCase(),
+                                name: defaultMatch ? defaultMatch.name : s.name,
                                 gradeGroup: s.gradeGroup || (defaultMatch ? defaultMatch.gradeGroup : "LG")
                             };
-                        })
-                        : createInitialStaff();
+                        });
+
+                        // Append any newly added teachers from DEFAULT_STAFF that weren't in savedV3 yet
+                        DEFAULT_STAFF.forEach(defMember => {
+                            const exists = synced.some(s => s.id === defMember.id || s.eNumber.toUpperCase() === defMember.eNumber.toUpperCase());
+                            if (!exists) {
+                                synced.push({
+                                    ...defMember,
+                                    status: "not-uploaded",
+                                    notes: "",
+                                    noteOpen: false
+                                });
+                            }
+                        });
+
+                        state.staff = synced;
+                    } else {
+                        state.staff = createInitialStaff();
+                    }
                     saveState();
                 } else {
                     const savedV2 = localStorage.getItem(LEGACY_STORAGE_KEY_V2);
                     if (savedV2) {
                         const parsedV2 = JSON.parse(savedV2);
                         state.auditTitle = parsedV2.auditTitle || state.auditTitle;
-                        state.staff = (parsedV2.staff || DEFAULT_STAFF).map((s, idx) => {
-                            const defaultMatch = DEFAULT_STAFF.find(d => d.email.toLowerCase() === (s.email || "").toLowerCase()) || DEFAULT_STAFF[idx];
+                        state.staff = (parsedV2.staff || DEFAULT_STAFF).map((s) => {
+                            const defaultMatch = DEFAULT_STAFF.find(d => d.id === s.id)
+                                || DEFAULT_STAFF.find(d => d.email !== "english.dept@ais.sch.sa" && d.email.toLowerCase() === (s.email || "").toLowerCase());
                             return {
                                 ...s,
-                                eNumber: s.eNumber || (defaultMatch ? defaultMatch.eNumber : ""),
+                                eNumber: defaultMatch ? defaultMatch.eNumber : (s.eNumber || "").toUpperCase(),
+                                name: defaultMatch ? defaultMatch.name : s.name,
                                 gradeGroup: s.gradeGroup || (defaultMatch ? defaultMatch.gradeGroup : "LG")
                             };
+                        });
+                        DEFAULT_STAFF.forEach(defMember => {
+                            const exists = state.staff.some(s => s.id === defMember.id || s.eNumber.toUpperCase() === defMember.eNumber.toUpperCase());
+                            if (!exists) {
+                                state.staff.push({
+                                    ...defMember,
+                                    status: "not-uploaded",
+                                    notes: "",
+                                    noteOpen: false
+                                });
+                            }
                         });
                     } else {
                         // Check v1 keys
