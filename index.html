@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Department — Schoology Submission & Audit Tracker</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- html2canvas for high-resolution PNG export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Export / Print styling adjustments */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #capture-area {
+                box-shadow: none !important;
+                border: none !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            .print-only-text {
+                display: block !important;
+            }
+            .interactive-control {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-100 selection:text-emerald-900 pb-16">
+
+    <!-- Top Interactive Control Bar (Excluded from PNG Export & Print) -->
+    <header class="no-print sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <!-- Brand Identity -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md shadow-emerald-950/50 shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Schoology Audit & Review</h1>
+                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                English Dept.
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400">Amanullah Khan • Head of English Department</p>
+                    </div>
+                </div>
+
+                <!-- Action Toolbar -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openAddTeacherModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        Add Teacher
+                    </button>
+
+                    <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-rose-950/70 text-slate-300 hover:text-rose-200 border border-slate-700 hover:border-rose-800 transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                        </svg>
+                        Reset All
+                    </button>
+
+                    <!-- JSON Backup Export & Import Controls -->
+                    <button onclick="exportJsonBackup()" title="Download complete audit backup as .json" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-amber-950/60 text-amber-200 border border-slate-700 hover:border-amber-700/70 transition cursor-pointer">
+                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
+                        </svg>
+                        Export Backup (.json)
+                    </button>
+
+                    <button onclick="triggerJsonImport()" title="Restore audit data from a .json backup file" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-violet-950/60 text-violet-200 border border-slate-700 hover:border-violet-700/70 transition cursor-pointer">
+                        <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                        </svg>
+                        Import Backup (.json)
+                    </button>
+                    <input type="file" id="json-import-input" accept=".json,application/json" class="hidden" onchange="handleJsonImport(event)" />
+
+                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition cursor-pointer">
+                        <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+                        </svg>
+                        Print / PDF
+                    </button>
+
+                    <!-- Dedicated LG & MG/HG Compact 2-Column Mobile PNG Download Buttons -->
+                    <button id="download-lg-btn" onclick="downloadGroupReport('LG')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-md shadow-blue-950/40 transition cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                        <span id="download-lg-text">Download LG Report (PNG)</span>
+                    </button>
+
+                    <button id="download-mghg-btn" onclick="downloadGroupReport('MG/HG')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-md shadow-emerald-950/40 transition cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                        <span id="download-mghg-text">Download MG/HG Report (PNG)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+
+        <!-- Interactive Audit Configuration & Filter Toolbar (Excluded from Export) -->
+        <section class="no-print bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 mb-6">
+            <!-- Top Row: Grade Group Tabs + Live Counts -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Department Grade Division</span>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Filter by grade section or toggle any teacher's LG / MG/HG badge directly in the list below.</p>
+                </div>
+                <div class="inline-flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200/80" id="grade-filter-pills">
+                    <button onclick="setGradeFilter('all')" data-grade="all" class="grade-btn py-1.5 px-3 rounded-lg text-xs font-bold transition cursor-pointer bg-slate-900 text-white shadow-sm">
+                        All Staff (<span id="count-grade-all">21</span>)
+                    </button>
+                    <button onclick="setGradeFilter('LG')" data-grade="LG" class="grade-btn py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-sky-700 transition cursor-pointer">
+                        LG Teachers (<span id="count-grade-lg">10</span>)
+                    </button>
+                    <button onclick="setGradeFilter('MG/HG')" data-grade="MG/HG" class="grade-btn py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-indigo-700 transition cursor-pointer">
+                        MG/HG Teachers (<span id="count-grade-mghg">11</span>)
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+                <!-- Editable Review Title / Quiz Week -->
+                <div class="lg:col-span-5">
+                    <label for="audit-title-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Review Title / Term / Quiz Week
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="audit-title-input" 
+                            value="Weekly Quizzes & Folder Structure Audit"
+                            oninput="updateAuditTitle(this.value)"
+                            placeholder="e.g., Term 2 — Week 14 Quizzes & Folder Audit"
+                            class="w-full pl-3.5 pr-9 py-2.5 text-sm font-semibold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition"
+                        />
+                        <svg class="w-4 h-4 text-slate-400 absolute right-3 top-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Search Teacher -->
+                <div class="lg:col-span-3">
+                    <label for="search-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Search Faculty
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            oninput="applyFilters()"
+                            placeholder="Name or email..."
+                            class="w-full pl-9 pr-3.5 py-2.5 text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition"
+                        />
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Status Filter Pills -->
+                <div class="lg:col-span-4">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Filter Status
+                    </span>
+                    <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/70" id="filter-pills">
+                        <button onclick="setFilter('all')" data-filter="all" class="filter-btn active-filter py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer bg-white text-slate-900 shadow-sm">
+                            All
+                        </button>
+                        <button onclick="setFilter('completed')" data-filter="completed" class="filter-btn py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-emerald-700 transition cursor-pointer">
+                            Done
+                        </button>
+                        <button onclick="setFilter('not-uploaded')" data-filter="not-uploaded" class="filter-btn py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-amber-700 transition cursor-pointer">
+                            Missing
+                        </button>
+                        <button onclick="setFilter('needs-editing')" data-filter="needs-editing" class="filter-btn py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-rose-700 transition cursor-pointer">
+                            Edits
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audit Checklist Criteria Reminder Strip -->
+            <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+                    <span class="font-bold text-slate-700">Verification Criteria:</span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        Correct Folder Naming
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        Accurate Course Placement
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        Publish / Unpublish Dates Verified
+                    </span>
+                </div>
+                <span class="text-[11px] text-slate-400">Changes auto-save locally</span>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- INTERACTIVE WORKSPACE REPORT CARD                                     -->
+        <!-- ===================================================================== -->
+        <div id="capture-area" class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
+            
+            <!-- Executive Academic Header Banner -->
+            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white px-6 py-6 sm:px-8 sm:py-7 border-b border-slate-800">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                            <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold uppercase tracking-widest">
+                                English Department • Schoology Audit Report
+                            </span>
+                            <span id="active-grade-banner-pill" class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200 text-[11px] font-bold uppercase tracking-wider">
+                                All Male Faculty
+                            </span>
+                        </div>
+                        <h2 id="display-audit-title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                            Weekly Quizzes & Folder Structure Audit
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                            Folder Naming • Course Location • Publish & Unpublish Schedule Verification
+                        </p>
+                    </div>
+
+                    <!-- Reviewer & Date Metadata Box -->
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3 text-left md:text-right shrink-0">
+                        <div class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Reviewed By</div>
+                        <div class="text-sm sm:text-base font-bold text-white mt-0.5">Amanullah Khan</div>
+                        <div class="text-xs text-slate-300">Head of English Department</div>
+                        <div class="mt-2 pt-1.5 border-t border-white/10 text-[11px] font-medium text-slate-300 flex items-center md:justify-end gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                            </svg>
+                            <span id="report-date"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live KPI Summary Dashboard Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6">
+                    <!-- Total Staff -->
+                    <div class="bg-white/10 border border-white/10 rounded-xl p-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-300">Faculty Shown</span>
+                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                        </div>
+                        <div class="mt-1.5 flex items-baseline gap-2">
+                            <span id="stat-total" class="text-2xl font-extrabold text-white">21</span>
+                            <span id="stat-total-label" class="text-xs text-slate-400">Teachers</span>
+                        </div>
+                    </div>
+
+                    <!-- Completed -->
+                    <div class="bg-emerald-500/15 border border-emerald-400/30 rounded-xl p-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-emerald-300">Completed</span>
+                            <span class="text-xs font-bold text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-full" id="stat-completed-pct">0%</span>
+                        </div>
+                        <div class="mt-1.5 flex items-baseline gap-2">
+                            <span id="stat-completed" class="text-2xl font-extrabold text-white">0</span>
+                            <span class="text-xs text-emerald-200/80">Verified</span>
+                        </div>
+                    </div>
+
+                    <!-- Not Uploaded -->
+                    <div class="bg-amber-500/15 border border-amber-400/30 rounded-xl p-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-300">Not Uploaded</span>
+                            <span class="text-xs font-bold text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded-full" id="stat-not-uploaded-pct">100%</span>
+                        </div>
+                        <div class="mt-1.5 flex items-baseline gap-2">
+                            <span id="stat-not-uploaded" class="text-2xl font-extrabold text-white">21</span>
+                            <span class="text-xs text-amber-200/80">Missing</span>
+                        </div>
+                    </div>
+
+                    <!-- Needs Editing -->
+                    <div class="bg-rose-500/15 border border-rose-400/30 rounded-xl p-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-rose-300">Needs Editing</span>
+                            <span class="text-xs font-bold text-rose-300 bg-rose-500/20 px-2 py-0.5 rounded-full" id="stat-needs-editing-pct">0%</span>
+                        </div>
+                        <div class="mt-1.5 flex items-baseline gap-2">
+                            <span id="stat-needs-editing" class="text-2xl font-extrabold text-white">0</span>
+                            <span class="text-xs text-rose-200/80">Action Req.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segmented Visual Progress Bar -->
+                <div class="mt-4">
+                    <div class="w-full h-2.5 bg-slate-950/60 rounded-full overflow-hidden flex p-0.5 border border-white/10">
+                        <div id="bar-completed" class="bg-emerald-400 h-full transition-all duration-300 rounded-l-full" style="width: 0%"></div>
+                        <div id="bar-needs-editing" class="bg-rose-400 h-full transition-all duration-300" style="width: 0%"></div>
+                        <div id="bar-not-uploaded" class="bg-amber-400/80 h-full transition-all duration-300 rounded-r-full" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff Checklist Table -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100/90 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                            <th class="py-3.5 pl-6 pr-3 w-12 text-center">#</th>
+                            <th class="py-3.5 px-4 min-w-[230px]">Teacher & Grade Group</th>
+                            <th class="py-3.5 px-4 min-w-[310px]">Submission & Audit Status</th>
+                            <th class="py-3.5 pl-4 pr-6 min-w-[280px]">Feedback / Actions Needed</th>
+                        </tr>
+                    </thead>
+                    <tbody id="checklist-body" class="divide-y divide-slate-200/80 text-sm">
+                        <!-- Dynamically Populated Rows -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="empty-filter-state" class="hidden py-12 px-6 text-center">
+                <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                    </svg>
+                </div>
+                <p class="text-sm font-bold text-slate-700">No teachers match the current filter</p>
+                <p class="text-xs text-slate-500 mt-1">Try switching the filter tab or clearing your search query.</p>
+            </div>
+
+            <!-- Executive Footer inside Capture Area -->
+            <div class="bg-slate-50 border-t border-slate-200 px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
+                <div class="flex items-center gap-4">
+                    <span class="inline-flex items-center gap-1.5 font-medium text-emerald-700">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Completed
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 font-medium text-amber-700">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Not Uploaded
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 font-medium text-rose-700">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Needs Editing
+                    </span>
+                </div>
+                <div class="font-medium text-slate-500">
+                    English Department Quality Assurance • AIS
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toast-box" class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-xs font-semibold max-w-sm">
+            <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span id="toast-message">Action completed</span>
+        </div>
+    </div>
+
+    <!-- Add Teacher Modal -->
+    <div id="add-teacher-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <h3 class="text-lg font-bold text-slate-900">Add Faculty Member</h3>
+            <p class="text-xs text-slate-500 mt-1">Add a teacher to the English Department Schoology audit list.</p>
+            
+            <div class="mt-4 space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                    <input type="text" id="new-teacher-name" placeholder="e.g., Tariq Al-Mansoor" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">E-Number</label>
+                        <input type="text" id="new-teacher-enumber" placeholder="e.g., E4195" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Grade Division</label>
+                        <select id="new-teacher-grade" class="w-full px-3.5 py-2 text-sm font-semibold text-slate-800 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 bg-white">
+                            <option value="LG">LG (Lower Grades)</option>
+                            <option value="MG/HG">MG/HG (Middle & High Grades)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">School Email</label>
+                    <input type="email" id="new-teacher-email" placeholder="e.g., t.almansoor@ais.sch.sa" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500">
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-end gap-2">
+                <button onclick="closeAddTeacherModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">Cancel</button>
+                <button onclick="confirmAddTeacher()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition cursor-pointer">Add to Checklist</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Confirmation Modal (Replaces window.confirm) -->
+    <div id="reset-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Reset All Audit Statuses?</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                This will set all teachers back to <span class="font-bold text-amber-700">Not Uploaded</span> and clear all feedback notes so you can start a fresh weekly review.
+            </p>
+            <div class="mt-6 flex items-center justify-end gap-2">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">Cancel</button>
+                <button onclick="confirmResetAll()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition cursor-pointer">Yes, Reset Checklist</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offscreen Compact 2-Column Mobile Infographic Render Container -->
+    <div id="export-stage" aria-hidden="true" style="position: fixed; left: -10000px; top: 0; width: 800px; z-index: -1;"></div>
+
+    <script>
+        // Default 21 Male Staff Members with E-Numbers & LG / MG/HG divisions from English Boys _ Girls Teachers staff Emails.xlsx
+        const DEFAULT_STAFF = [
+            { id: "staff-1", eNumber: "E3980", name: "Amanullah Khan", email: "amanullah@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-2", eNumber: "E3645", name: "Ahmed Elsaid Ibrahim", email: "a.elsaid@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-3", eNumber: "E3436", name: "Farhat Ali Elmoursy", email: "f.elmoursy@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-4", eNumber: "E3243", name: "Jameel Haider", email: "j.haider@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-5", eNumber: "E4124", name: "Mahmoud Nagah Gadou", email: "g.mahmoud@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-6", eNumber: "E3580", name: "Mohamed Hussein Jama", email: "mohamed.h@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-7", eNumber: "E3323", name: "Mujeeb Shazad Abdulmajeed", email: "m.shahzad@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-8", eNumber: "E3572", name: "Nur Abdulkadir Ali", email: "a.nur@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-9", eNumber: "E3582", name: "Sadique Muncey", email: "sadique.k@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-10", eNumber: "E3958", name: "Shakeel Wael Saad", email: "s.saad@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-11", eNumber: "E3484", name: "Yagh Yaa Abrahams", email: "y.abrahams@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-12", eNumber: "E3462", name: "Ahmed Barakat", email: "a.barakat@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-13", eNumber: "E3793", name: "Ahmed Ali Abdurrahman", email: "a.abdurahman@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-14", eNumber: "E3442", name: "Amro Hassanain", email: "a.hassanain@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-15", eNumber: "E3449", name: "Iheb Beni Alhabib Azouaoui", email: "l.azouaoui@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-16", eNumber: "E3368", name: "Mahmoud Ibrahim", email: "m.salama@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-17", eNumber: "E3951", name: "Mohamed Hamdi Qarqaz", email: "m.qarqaz@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-18", eNumber: "E3809", name: "Saeed Ahmad Rehmat", email: "s.rehmat@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-19", eNumber: "E4140", name: "Abul Hassan Hannan", email: "abul.hassan@ais.sch.sa", gradeGroup: "LG" },
+            { id: "staff-20", eNumber: "E3468", name: "Manzoer Ahmed Hassan", email: "m.hassan@ais.sch.sa", gradeGroup: "MG/HG" },
+            { id: "staff-21", eNumber: "E3576", name: "Abdulrahman Nasr", email: "amohamed@ais.sch.sa", gradeGroup: "MG/HG" }
+        ];
+
+        // Quick-insert Schoology audit tags
+        const QUICK_CHIPS = [
+            { label: "+ Folder Naming", text: "Update folder naming to match standard format." },
+            { label: "+ Course Location", text: "Move folder/quiz to the correct Schoology course section." },
+            { label: "+ Publish/Unpublish Dates", text: "Fix publish/unpublish availability dates." },
+            { label: "+ Top Position / Quiz Folder", text: "Positioned at the very top above all other folders / Add Quiz folder on the course landing page." },
+            { label: "+ Quiz Settings", text: "Verify quiz time limit & attempt settings." }
+        ];
+
+        const STORAGE_KEY = "english_dept_schoology_audit_v3";
+        const LEGACY_STORAGE_KEY_V2 = "english_dept_schoology_audit_v2";
+
+        // App State
+        let state = {
+            auditTitle: "Weekly Quizzes & Folder Structure Audit",
+            staff: [],
+            activeFilter: "all",
+            activeGradeFilter: "all"
+        };
+
+        // Initialize formatted date
+        // Load state from localStorage (with migration support and E-Number backfill)
+        function loadState() {
+            try {
+                const savedV3 = localStorage.getItem(STORAGE_KEY);
+                if (savedV3) {
+                    const parsed = JSON.parse(savedV3);
+                    state.auditTitle = parsed.auditTitle || state.auditTitle;
+                    state.staff = Array.isArray(parsed.staff) && parsed.staff.length > 0
+                        ? parsed.staff.map((s, idx) => {
+                            const defaultMatch = DEFAULT_STAFF.find(d => d.email.toLowerCase() === (s.email || "").toLowerCase()) || DEFAULT_STAFF[idx];
+                            return {
+                                ...s,
+                                eNumber: s.eNumber || (defaultMatch ? defaultMatch.eNumber : ""),
+                                gradeGroup: s.gradeGroup || (defaultMatch ? defaultMatch.gradeGroup : "LG")
+                            };
+                        })
+                        : createInitialStaff();
+                    saveState();
+                } else {
+                    const savedV2 = localStorage.getItem(LEGACY_STORAGE_KEY_V2);
+                    if (savedV2) {
+                        const parsedV2 = JSON.parse(savedV2);
+                        state.auditTitle = parsedV2.auditTitle || state.auditTitle;
+                        state.staff = (parsedV2.staff || DEFAULT_STAFF).map((s, idx) => {
+                            const defaultMatch = DEFAULT_STAFF.find(d => d.email.toLowerCase() === (s.email || "").toLowerCase()) || DEFAULT_STAFF[idx];
+                            return {
+                                ...s,
+                                eNumber: s.eNumber || (defaultMatch ? defaultMatch.eNumber : ""),
+                                gradeGroup: s.gradeGroup || (defaultMatch ? defaultMatch.gradeGroup : "LG")
+                            };
+                        });
+                    } else {
+                        // Check v1 keys
+                        state.staff = DEFAULT_STAFF.map((member, idx) => {
+                            const oldStatus = localStorage.getItem(`status-${idx}`);
+                            const oldNotes = localStorage.getItem(`notes-${idx}`) || "";
+                            let mappedStatus = "not-uploaded";
+                            if (oldStatus === "completed") mappedStatus = "completed";
+                            else if (oldStatus === "needs-edits") mappedStatus = "needs-editing";
+                            return {
+                                ...member,
+                                status: mappedStatus,
+                                notes: oldNotes,
+                                noteOpen: mappedStatus === "needs-editing" || oldNotes.trim().length > 0
+                            };
+                        });
+                    }
+                    saveState();
+                }
+            } catch (e) {
+                console.error("Error loading state:", e);
+                state.staff = createInitialStaff();
+            }
+
+            document.getElementById('audit-title-input').value = state.auditTitle;
+            document.getElementById('display-audit-title').textContent = state.auditTitle;
+        }
+
+        function createInitialStaff() {
+            return DEFAULT_STAFF.map(member => ({
+                ...member,
+                status: "not-uploaded",
+                notes: "",
+                noteOpen: false
+            }));
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    auditTitle: state.auditTitle,
+                    staff: state.staff
+                }));
+            } catch (e) {
+                console.error("Failed to save state:", e);
+            }
+        }
+
+        function updateAuditTitle(val) {
+            state.auditTitle = val.trim() || "Schoology Submission & Folder Audit";
+            document.getElementById('display-audit-title').textContent = state.auditTitle;
+            saveState();
+        }
+
+        // Update KPI Summary Counters, Grade Tab Counts & Progress Bar
+        function updateStats() {
+            const totalAll = state.staff.length;
+            const totalLG = state.staff.filter(s => s.gradeGroup === 'LG').length;
+            const totalMGHG = state.staff.filter(s => s.gradeGroup === 'MG/HG').length;
+
+            document.getElementById('count-grade-all').textContent = totalAll;
+            document.getElementById('count-grade-lg').textContent = totalLG;
+            document.getElementById('count-grade-mghg').textContent = totalMGHG;
+
+            // Scope KPI banner stats to the active Grade Group filter
+            const scopedStaff = state.activeGradeFilter === 'all'
+                ? state.staff
+                : state.staff.filter(s => s.gradeGroup === state.activeGradeFilter);
+
+            const total = scopedStaff.length;
+            const completed = scopedStaff.filter(s => s.status === 'completed').length;
+            const notUploaded = scopedStaff.filter(s => s.status === 'not-uploaded').length;
+            const needsEditing = scopedStaff.filter(s => s.status === 'needs-editing').length;
+
+            const pctCompleted = total > 0 ? Math.round((completed / total) * 100) : 0;
+            const pctNotUploaded = total > 0 ? Math.round((notUploaded / total) * 100) : 0;
+            const pctNeedsEditing = total > 0 ? Math.round((needsEditing / total) * 100) : 0;
+
+            const bannerPill = document.getElementById('active-grade-banner-pill');
+            const totalLabel = document.getElementById('stat-total-label');
+            if (state.activeGradeFilter === 'LG') {
+                bannerPill.textContent = "LG — Lower Grades Division";
+                totalLabel.textContent = "LG Teachers";
+            } else if (state.activeGradeFilter === 'MG/HG') {
+                bannerPill.textContent = "MG/HG — Middle & High Grades";
+                totalLabel.textContent = "MG/HG Teachers";
+            } else {
+                bannerPill.textContent = "All Male Faculty";
+                totalLabel.textContent = "Male Staff";
+            }
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-completed').textContent = completed;
+            document.getElementById('stat-not-uploaded').textContent = notUploaded;
+            document.getElementById('stat-needs-editing').textContent = needsEditing;
+
+            document.getElementById('stat-completed-pct').textContent = `${pctCompleted}%`;
+            document.getElementById('stat-not-uploaded-pct').textContent = `${pctNotUploaded}%`;
+            document.getElementById('stat-needs-editing-pct').textContent = `${pctNeedsEditing}%`;
+
+            document.getElementById('bar-completed').style.width = `${pctCompleted}%`;
+            document.getElementById('bar-needs-editing').style.width = `${pctNeedsEditing}%`;
+            document.getElementById('bar-not-uploaded').style.width = `${pctNotUploaded}%`;
+        }
+
+        // Render Checklist Table
+        function renderTable() {
+            const tbody = document.getElementById('checklist-body');
+            const searchQuery = (document.getElementById('search-input').value || "").toLowerCase().trim();
+            tbody.innerHTML = "";
+
+            let visibleCount = 0;
+
+            state.staff.forEach((teacher, index) => {
+                // Grade & Status filter check
+                const matchesGrade = state.activeGradeFilter === 'all' || teacher.gradeGroup === state.activeGradeFilter;
+                const matchesFilter = state.activeFilter === 'all' || teacher.status === state.activeFilter;
+                const matchesSearch = !searchQuery || 
+                    teacher.name.toLowerCase().includes(searchQuery) || 
+                    teacher.email.toLowerCase().includes(searchQuery) ||
+                    (teacher.eNumber && teacher.eNumber.toLowerCase().includes(searchQuery));
+
+                if (!matchesGrade || !matchesFilter || !matchesSearch) return;
+                visibleCount++;
+
+                const tr = document.createElement('tr');
+                tr.id = `row-${teacher.id}`;
+                
+                // Subtle row tint based on status
+                let rowBg = "bg-white hover:bg-slate-50/80";
+                let leftAccent = "border-l-4 border-l-transparent";
+                if (teacher.status === "completed") {
+                    rowBg = "bg-emerald-50/35 hover:bg-emerald-50/60";
+                    leftAccent = "border-l-4 border-l-emerald-500";
+                } else if (teacher.status === "needs-editing") {
+                    rowBg = "bg-rose-50/40 hover:bg-rose-50/70";
+                    leftAccent = "border-l-4 border-l-rose-500";
+                } else {
+                    rowBg = visibleCount % 2 === 1 ? "bg-white hover:bg-slate-50" : "bg-slate-50/40 hover:bg-slate-50";
+                    leftAccent = "border-l-4 border-l-amber-400";
+                }
+
+                tr.className = `${rowBg} ${leftAccent} transition-colors`;
+
+                // Status badge HTML for static print view
+                const exportBadgeMap = {
+                    "completed": `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>Completed</span>`,
+                    "not-uploaded": `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200"><span class="w-2 h-2 rounded-full bg-amber-600"></span>Not Uploaded</span>`,
+                    "needs-editing": `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200"><span class="w-2 h-2 rounded-full bg-rose-600"></span>Needs Editing</span>`
+                };
+
+                const showNoteEditor = teacher.status === 'needs-editing' || teacher.noteOpen || (teacher.notes && teacher.notes.trim().length > 0);
+                const hasNoteText = teacher.notes && teacher.notes.trim().length > 0;
+
+                const isLG = teacher.gradeGroup === 'LG';
+                const gradeBadgeClass = isLG
+                    ? "bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100"
+                    : "bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100";
+
+                tr.innerHTML = `
+                    <!-- Index Number -->
+                    <td class="py-3.5 pl-5 pr-2 text-center font-bold text-xs text-slate-400 align-top pt-4">
+                        ${String(visibleCount).padStart(2, '0')}
+                    </td>
+                    <!-- Teacher Name, E-Number, Email & Interactive Grade Toggle Pill -->
+                    <td class="py-3.5 px-4 align-top">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    ${teacher.eNumber ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide bg-slate-800 text-white">${escapeHtml(teacher.eNumber)}</span>` : ''}
+                                    <span class="font-bold text-slate-900 text-sm leading-snug">${escapeHtml(teacher.name)}</span>
+                                    <button 
+                                        type="button"
+                                        onclick="toggleTeacherGrade('${teacher.id}')"
+                                        title="Click to switch between LG and MG/HG"
+                                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide border transition cursor-pointer ${gradeBadgeClass}">
+                                        ${escapeHtml(teacher.gradeGroup)}
+                                        <svg class="w-2.5 h-2.5 opacity-60 no-print" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="text-xs text-slate-500 mt-0.5 font-medium">${escapeHtml(teacher.email)}</div>
+                            </div>
+                            <button onclick="removeTeacher('${teacher.id}')" title="Remove teacher" class="interactive-control no-print opacity-30 hover:opacity-100 text-slate-400 hover:text-rose-600 p-1 rounded-lg transition cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+
+                    <!-- Three-State Segmented Status Pill Controls -->
+                    <td class="py-3.5 px-4 align-top">
+                        <!-- Interactive Controls -->
+                        <div class="interactive-control inline-flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200/80">
+                            <button 
+                                onclick="setTeacherStatus('${teacher.id}', 'completed')"
+                                class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                                    teacher.status === 'completed' 
+                                    ? 'bg-emerald-600 text-white shadow-sm' 
+                                    : 'text-slate-600 hover:text-emerald-700 hover:bg-white/60'
+                                }">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                                </svg>
+                                Completed
+                            </button>
+
+                            <button 
+                                onclick="setTeacherStatus('${teacher.id}', 'not-uploaded')"
+                                class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                                    teacher.status === 'not-uploaded' 
+                                    ? 'bg-amber-500 text-white shadow-sm' 
+                                    : 'text-slate-600 hover:text-amber-700 hover:bg-white/60'
+                                }">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                Not Uploaded
+                            </button>
+
+                            <button 
+                                onclick="setTeacherStatus('${teacher.id}', 'needs-editing')"
+                                class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                                    teacher.status === 'needs-editing' 
+                                    ? 'bg-rose-600 text-white shadow-sm' 
+                                    : 'text-slate-600 hover:text-rose-700 hover:bg-white/60'
+                                }">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z" />
+                                </svg>
+                                Needs Editing
+                            </button>
+                        </div>
+
+                        <!-- Static Clean Pill (Shown ONLY in Print) -->
+                        <div class="export-static-status hidden print-only-text">
+                            ${exportBadgeMap[teacher.status]}
+                        </div>
+                    </td>
+
+                    <!-- Feedback / Actions Needed Column -->
+                    <td class="py-3.5 pl-4 pr-6 align-top">
+                        <!-- Interactive Feedback Editor -->
+                        <div class="interactive-control">
+                            ${showNoteEditor ? `
+                                <div class="space-y-2">
+                                    <textarea 
+                                        rows="2"
+                                        oninput="updateTeacherNotes('${teacher.id}', this.value)"
+                                        placeholder="Specify required edits (e.g., folder name, course section, publish dates)..."
+                                        class="w-full px-3 py-2 text-xs text-slate-800 bg-white border ${teacher.status === 'needs-editing' ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-500/20' : 'border-slate-300 focus:border-emerald-500 focus:ring-emerald-500/20'} rounded-xl focus:outline-none focus:ring-2 resize-y leading-relaxed"
+                                    >${escapeHtml(teacher.notes)}</textarea>
+                                    
+                                    <!-- Quick-Insert Audit Issue Chips -->
+                                    <div class="flex flex-wrap gap-1">
+                                        ${QUICK_CHIPS.map(chip => `
+                                            <button 
+                                                type="button"
+                                                onclick="appendQuickFeedback('${teacher.id}', '${chip.text.replace(/'/g, "\\'")}')"
+                                                class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-800 border border-slate-200 hover:border-rose-200 transition cursor-pointer">
+                                                ${chip.label}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : `
+                                <button 
+                                    type="button"
+                                    onclick="toggleNoteBox('${teacher.id}')"
+                                    class="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-slate-700 py-1 px-2 rounded-lg hover:bg-slate-100 transition cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                                    </svg>
+                                    Add note
+                                </button>
+                            `}
+                        </div>
+
+                        <!-- Static Clean Rendered Feedback Text (Shown ONLY in Print) -->
+                        <div class="export-static-notes hidden print-only-text">
+                            ${hasNoteText 
+                                ? `<div class="text-xs font-medium text-slate-800 bg-white/90 border border-slate-200/90 rounded-lg px-3 py-2 leading-relaxed whitespace-pre-wrap">${escapeHtml(teacher.notes)}</div>`
+                                : (teacher.status === 'completed' 
+                                    ? `<span class="text-xs text-emerald-700/80 font-medium">All criteria verified</span>` 
+                                    : `<span class="text-xs text-slate-400 italic">—</span>`)
+                            }
+                        </div>
+                    </td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+
+            // Toggle empty filter state
+            const emptyState = document.getElementById('empty-filter-state');
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            updateStats();
+        }
+
+        // Toggle Teacher Grade Group ('LG' <-> 'MG/HG')
+        function toggleTeacherGrade(id) {
+            const teacher = state.staff.find(t => t.id === id);
+            if (!teacher) return;
+            teacher.gradeGroup = teacher.gradeGroup === 'LG' ? 'MG/HG' : 'LG';
+            saveState();
+            renderTable();
+            showToast(`${teacher.name} moved to ${teacher.gradeGroup}`);
+        }
+
+        // Update Teacher Audit Status
+        function setTeacherStatus(id, status) {
+            const teacher = state.staff.find(t => t.id === id);
+            if (!teacher) return;
+            teacher.status = status;
+            if (status === 'needs-editing') {
+                teacher.noteOpen = true;
+            }
+            saveState();
+            renderTable();
+        }
+
+        // Update Teacher Feedback Notes
+        function updateTeacherNotes(id, value) {
+            const teacher = state.staff.find(t => t.id === id);
+            if (!teacher) return;
+            teacher.notes = value;
+            saveState();
+        }
+
+        // Append Quick-Insert Audit Chip Text
+        function appendQuickFeedback(id, text) {
+            const teacher = state.staff.find(t => t.id === id);
+            if (!teacher) return;
+            const current = (teacher.notes || "").trim();
+            if (!current.includes(text)) {
+                teacher.notes = current ? `${current}\n• ${text}` : `• ${text}`;
+            }
+            teacher.noteOpen = true;
+            saveState();
+            renderTable();
+        }
+
+        // Open Note Editor for a Teacher
+        function toggleNoteBox(id) {
+            const teacher = state.staff.find(t => t.id === id);
+            if (!teacher) return;
+            teacher.noteOpen = true;
+            saveState();
+            renderTable();
+        }
+
+        // Filter by Audit Status
+        function setFilter(filter) {
+            state.activeFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isActive = btn.dataset.filter === filter;
+                btn.className = isActive
+                    ? 'filter-btn active-filter py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer bg-white text-slate-900 shadow-sm'
+                    : 'filter-btn py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            });
+            renderTable();
+        }
+
+        // Filter by Grade Division ('all', 'LG', 'MG/HG')
+        function setGradeFilter(grade) {
+            state.activeGradeFilter = grade;
+            document.querySelectorAll('.grade-btn').forEach(btn => {
+                const isActive = btn.dataset.grade === grade;
+                btn.className = isActive
+                    ? 'grade-btn py-1.5 px-3 rounded-lg text-xs font-bold transition cursor-pointer bg-slate-900 text-white shadow-sm'
+                    : 'grade-btn py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            });
+            renderTable();
+        }
+
+        // Apply Search Input Filter
+        function applyFilters() {
+            renderTable();
+        }
+
+        // Add Teacher Modal Handlers
+        function openAddTeacherModal() {
+            document.getElementById('new-teacher-name').value = '';
+            document.getElementById('new-teacher-enumber').value = '';
+            document.getElementById('new-teacher-email').value = '';
+            document.getElementById('new-teacher-grade').value = 'LG';
+            document.getElementById('add-teacher-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('new-teacher-name').focus(), 50);
+        }
+
+        function closeAddTeacherModal() {
+            document.getElementById('add-teacher-modal').classList.add('hidden');
+        }
+
+        function confirmAddTeacher() {
+            const nameInput = document.getElementById('new-teacher-name').value.trim();
+            const eNumberInput = document.getElementById('new-teacher-enumber').value.trim().toUpperCase();
+            const emailInput = document.getElementById('new-teacher-email').value.trim();
+            const gradeInput = document.getElementById('new-teacher-grade').value;
+
+            if (!nameInput) {
+                showToast('Please enter the teacher\'s full name.', 'error');
+                return;
+            }
+
+            state.staff.push({
+                id: `staff-${Date.now()}`,
+                eNumber: eNumberInput,
+                name: nameInput,
+                email: emailInput || 'english.dept@ais.sch.sa',
+                gradeGroup: gradeInput === 'MG/HG' ? 'MG/HG' : 'LG',
+                status: 'not-uploaded',
+                notes: '',
+                noteOpen: false
+            });
+
+            saveState();
+            renderTable();
+            closeAddTeacherModal();
+            showToast(`${nameInput} added to ${gradeInput}.`);
+        }
+
+        // Remove Teacher Handler
+        function removeTeacher(id) {
+            const teacher = state.staff.find(t => t.id === id);
+            if (!teacher) return;
+            state.staff = state.staff.filter(t => t.id !== id);
+            saveState();
+            renderTable();
+            showToast(`Removed ${teacher.name} from checklist.`);
+        }
+
+        // Reset Confirmation Modal Handlers
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function confirmResetAll() {
+            state.staff = state.staff.map(teacher => ({
+                ...teacher,
+                status: 'not-uploaded',
+                notes: '',
+                noteOpen: false
+            }));
+            saveState();
+            renderTable();
+            closeResetModal();
+            showToast('All teacher statuses and notes have been reset.');
+        }
+
+        // Toast Helper (supports 'success' and 'error' tones)
+        let toastTimer = null;
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastBox = document.getElementById('toast-box');
+            const toastDot = document.getElementById('toast-dot');
+            document.getElementById('toast-message').textContent = msg;
+
+            if (type === 'error') {
+                toastBox.className = "bg-rose-950 text-rose-100 px-4 py-3 rounded-xl shadow-xl border border-rose-700 flex items-center gap-2.5 text-xs font-semibold max-w-sm";
+                toastDot.className = "w-2 h-2 rounded-full bg-rose-400 shrink-0";
+            } else {
+                toastBox.className = "bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-xs font-semibold max-w-sm";
+                toastDot.className = "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // Export Backup (.json) with structured metadata and full staff records
+        function exportJsonBackup() {
+            try {
+                const now = new Date();
+                const dateSlug = now.toISOString().slice(0, 10);
+
+                const backupPayload = {
+                    appName: "English Department Schoology Submission & Audit Tracker",
+                    version: "3.1",
+                    exportedAt: now.toISOString(),
+                    reviewer: "Amanullah Khan",
+                    reviewTitle: state.auditTitle,
+                    staff: state.staff.map(member => ({
+                        id: member.id,
+                        eNumber: member.eNumber || "",
+                        name: member.name,
+                        email: member.email,
+                        division: member.gradeGroup === "MG/HG" ? "MG/HG" : "LG",
+                        status: ["completed", "not-uploaded", "needs-editing"].includes(member.status)
+                            ? member.status
+                            : "not-uploaded",
+                        notes: typeof member.notes === "string" ? member.notes : ""
+                    }))
+                };
+
+                const jsonString = JSON.stringify(backupPayload, null, 2);
+                const blob = new Blob([jsonString], { type: "application/json;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = `Schoology_Audit_Backup_${dateSlug}.json`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                showToast(`Backup exported (${backupPayload.staff.length} teacher records saved).`);
+            } catch (err) {
+                console.error("JSON export failed:", err);
+                showToast("Could not export JSON backup.", "error");
+            }
+        }
+
+        // Trigger hidden file picker for JSON import
+        function triggerJsonImport() {
+            const fileInput = document.getElementById("json-import-input");
+            if (fileInput) {
+                fileInput.value = "";
+                fileInput.click();
+            }
+        }
+
+        // Validate and restore state from uploaded .json backup file
+        function handleJsonImport(event) {
+            const fileInput = event.target;
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+
+            reader.onload = function(loadEvent) {
+                try {
+                    const rawText = loadEvent.target.result;
+                    const parsed = JSON.parse(rawText);
+
+                    if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.staff)) {
+                        throw new Error("Invalid backup structure: missing 'staff' array.");
+                    }
+
+                    if (parsed.staff.length === 0) {
+                        throw new Error("Backup file contains an empty staff list.");
+                    }
+
+                    const validStatuses = new Set(["completed", "not-uploaded", "needs-editing"]);
+
+                    const restoredStaff = parsed.staff.map((item, idx) => {
+                        if (!item || typeof item !== "object" || typeof item.name !== "string" || !item.name.trim()) {
+                            throw new Error(`Invalid teacher entry at position ${idx + 1}.`);
+                        }
+
+                        const rawDiv = String(item.division || item.gradeGroup || "").trim().toUpperCase();
+                        const sanitizedDivision = rawDiv === "MG/HG" ? "MG/HG" : "LG";
+
+                        const rawStatus = String(item.status || "").trim().toLowerCase();
+                        const sanitizedStatus = validStatuses.has(rawStatus) ? rawStatus : "not-uploaded";
+
+                        const sanitizedNotes = typeof item.notes === "string" ? item.notes : "";
+                        const defaultMatch = DEFAULT_STAFF.find(d => d.email.toLowerCase() === (item.email || "").toLowerCase()) || DEFAULT_STAFF[idx];
+                        const sanitizedENumber = typeof item.eNumber === "string" && item.eNumber.trim()
+                            ? item.eNumber.trim().toUpperCase()
+                            : (defaultMatch ? defaultMatch.eNumber : "");
+
+                        return {
+                            id: typeof item.id === "string" && item.id.trim() ? item.id.trim() : `staff-${Date.now()}-${idx}`,
+                            eNumber: sanitizedENumber,
+                            name: item.name.trim(),
+                            email: typeof item.email === "string" && item.email.trim() ? item.email.trim() : "english.dept@ais.sch.sa",
+                            gradeGroup: sanitizedDivision,
+                            status: sanitizedStatus,
+                            notes: sanitizedNotes,
+                            noteOpen: sanitizedStatus === "needs-editing" || sanitizedNotes.trim().length > 0
+                        };
+                    });
+
+                    const restoredTitle = typeof parsed.reviewTitle === "string" && parsed.reviewTitle.trim()
+                        ? parsed.reviewTitle.trim()
+                        : (typeof parsed.auditTitle === "string" && parsed.auditTitle.trim()
+                            ? parsed.auditTitle.trim()
+                            : state.auditTitle);
+
+                    state.auditTitle = restoredTitle;
+                    state.staff = restoredStaff;
+
+                    document.getElementById("audit-title-input").value = state.auditTitle;
+                    document.getElementById("display-audit-title").textContent = state.auditTitle;
+
+                    saveState();
+                    renderTable();
+
+                    showToast(`Restored ${restoredStaff.length} teacher records from backup.`);
+                } catch (err) {
+                    console.error("JSON import error:", err);
+                    showToast(`Import failed: ${err.message || "Invalid JSON backup file."}`, "error");
+                } finally {
+                    fileInput.value = "";
+                }
+            };
+
+            reader.onerror = function() {
+                fileInput.value = "";
+                showToast("Import failed: Unable to read the selected file.", "error");
+            };
+
+            reader.readAsText(file);
+        }
+
+        // Build & Download Compact 2-Column Mobile-Friendly Infographic PNG by Grade Group ('LG' or 'MG/HG')
+        function downloadGroupReport(targetGroup) {
+            const isLG = targetGroup === 'LG';
+            const btn = document.getElementById(isLG ? 'download-lg-btn' : 'download-mghg-btn');
+            const btnText = document.getElementById(isLG ? 'download-lg-text' : 'download-mghg-text');
+            const defaultLabel = isLG ? 'Download LG Report (PNG)' : 'Download MG/HG Report (PNG)';
+
+            const groupStaff = state.staff.filter(s => s.gradeGroup === targetGroup);
+            if (groupStaff.length === 0) {
+                showToast(`No teachers assigned to ${targetGroup}.`);
+                return;
+            }
+
+            btn.disabled = true;
+            btnText.textContent = `Rendering ${targetGroup}...`;
+
+            const total = groupStaff.length;
+            const completed = groupStaff.filter(s => s.status === 'completed').length;
+            const notUploaded = groupStaff.filter(s => s.status === 'not-uploaded').length;
+            const needsEditing = groupStaff.filter(s => s.status === 'needs-editing').length;
+
+            const pctCompleted = Math.round((completed / total) * 100);
+            const pctNotUploaded = Math.round((notUploaded / total) * 100);
+            const pctNeedsEditing = Math.round((needsEditing / total) * 100);
+
+            const dateStr = document.getElementById('report-date').textContent;
+            const divisionLabel = isLG ? "LG • Lower Grades Division" : "MG / HG • Middle & High Grades";
+            const divisionPillColor = isLG
+                ? "background: rgba(56, 189, 248, 0.22); border: 1px solid rgba(125, 211, 252, 0.45); color: #bae6fd;"
+                : "background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(110, 231, 183, 0.45); color: #a7f3d0;";
+
+            // Build 2-column compact teacher cards
+            const cardsHtml = groupStaff.map((teacher, idx) => {
+                let cardBorder = "#e2e8f0";
+                let cardBg = "#ffffff";
+                let leftStripe = "#f59e0b";
+                let pillBg = "#fef3c7";
+                let pillText = "#92400e";
+                let pillDot = "#d97706";
+                let pillLabel = "Not Uploaded";
+
+                if (teacher.status === "completed") {
+                    cardBorder = "#a7f3d0";
+                    cardBg = "#f0fdf4";
+                    leftStripe = "#10b981";
+                    pillBg = "#d1fae5";
+                    pillText = "#065f46";
+                    pillDot = "#059669";
+                    pillLabel = "Completed";
+                } else if (teacher.status === "needs-editing") {
+                    cardBorder = "#fecdd3";
+                    cardBg = "#fff1f2";
+                    leftStripe = "#f43f5e";
+                    pillBg = "#ffe4e6";
+                    pillText = "#9f1239";
+                    pillDot = "#e11d48";
+                    pillLabel = "Needs Editing";
+                }
+
+                const noteTrimmed = (teacher.notes || "").trim();
+                const feedbackBlock = noteTrimmed
+                    ? `<div style="margin-top: 8px; padding: 6px 9px; border-radius: 8px; background: rgba(255,255,255,0.92); border: 1px solid ${cardBorder}; font-size: 11.5px; line-height: 1.4; color: #1e293b; font-weight: 500; white-space: pre-wrap;">${escapeHtml(noteTrimmed)}</div>`
+                    : (teacher.status === "completed"
+                        ? `<div style="margin-top: 6px; font-size: 11px; color: #047857; font-weight: 600;">✓ Folder, location & dates verified</div>`
+                        : `<div style="margin-top: 6px; font-size: 11px; color: #92400e; font-weight: 500;">Awaiting Schoology upload</div>`);
+
+                return `
+                    <div style="background: ${cardBg}; border: 1.5px solid ${cardBorder}; border-left: 5px solid ${leftStripe}; border-radius: 12px; padding: 11px 13px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box;">
+                        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+                            <div style="min-width: 0; flex: 1;">
+                                <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap;">
+                                    <span style="font-size: 10px; font-weight: 800; color: #64748b; background: rgba(148,163,184,0.18); padding: 1px 5px; border-radius: 5px;">${String(idx + 1).padStart(2, '0')}</span>
+                                    ${teacher.eNumber ? `<span style="font-size: 10px; font-weight: 800; color: #ffffff; background: #1e293b; padding: 1px 6px; border-radius: 5px; letter-spacing: 0.03em;">${escapeHtml(teacher.eNumber)}</span>` : ''}
+                                    <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; color: #0f172a; line-height: 1.25; word-break: break-word;">${escapeHtml(teacher.name)}</span>
+                                </div>
+                                <div style="font-size: 11px; color: #64748b; margin-top: 2px; font-weight: 500;">${escapeHtml(teacher.email)}</div>
+                            </div>
+                            <span style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 9999px; background: ${pillBg}; color: ${pillText}; font-size: 11px; font-weight: 800; white-space: nowrap;">
+                                <span style="width: 6px; height: 6px; border-radius: 9999px; background: ${pillDot}; display: inline-block;"></span>
+                                ${pillLabel}
+                            </span>
+                        </div>
+                        ${feedbackBlock}
+                    </div>
+                `;
+            }).join('');
+
+            const stage = document.getElementById('export-stage');
+            stage.innerHTML = `
+                <div id="compact-infographic" style="width: 800px; background: #f8fafc; font-family: 'Inter', sans-serif; color: #0f172a; overflow: hidden;">
+                    <!-- Compact Executive Header -->
+                    <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #064e3b 100%); color: #ffffff; padding: 20px 24px 18px 24px;">
+                        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
+                            <div style="flex: 1;">
+                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                                    <span style="font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 9999px; ${divisionPillColor}">
+                                        ${divisionLabel}
+                                    </span>
+                                    <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8;">
+                                        English Department
+                                    </span>
+                                </div>
+                                <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.25; color: #ffffff;">
+                                    ${escapeHtml(state.auditTitle)}
+                                </div>
+                                <div style="font-size: 11.5px; color: #cbd5e1; margin-top: 4px;">
+                                    Folder Naming • Course Location • Publish & Unpublish Dates
+                                </div>
+                            </div>
+
+                            <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 10px 14px; text-align: right; flex-shrink: 0;">
+                                <div style="font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #6ee7b7;">Reviewed By</div>
+                                <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: #ffffff; margin-top: 1px;">Amanullah Khan</div>
+                                <div style="font-size: 11px; color: #cbd5e1;">Head of English Department</div>
+                                <div style="font-size: 10.5px; color: #e2e8f0; margin-top: 5px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.12); font-weight: 600;">
+                                    ${escapeHtml(dateStr)}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Compact 4-Metric KPI Strip -->
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px;">
+                            <div style="background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px;">
+                                <div style="font-size: 10.5px; font-weight: 700; color: #cbd5e1;">Total ${escapeHtml(targetGroup)}</div>
+                                <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: #ffffff; margin-top: 2px;">${total} <span style="font-size: 11px; font-weight: 500; color: #94a3b8;">Staff</span></div>
+                            </div>
+
+                            <div style="background: rgba(16,185,129,0.16); border: 1px solid rgba(52,211,153,0.32); border-radius: 10px; padding: 9px 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-size: 10.5px; font-weight: 700; color: #6ee7b7;">Completed</span>
+                                    <span style="font-size: 10px; font-weight: 800; color: #a7f3d0;">${pctCompleted}%</span>
+                                </div>
+                                <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: #ffffff; margin-top: 2px;">${completed} <span style="font-size: 11px; font-weight: 500; color: #a7f3d0;">Done</span></div>
+                            </div>
+
+                            <div style="background: rgba(245,158,11,0.16); border: 1px solid rgba(251,191,36,0.32); border-radius: 10px; padding: 9px 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-size: 10.5px; font-weight: 700; color: #fcd34d;">Not Uploaded</span>
+                                    <span style="font-size: 10px; font-weight: 800; color: #fde68a;">${pctNotUploaded}%</span>
+                                </div>
+                                <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: #ffffff; margin-top: 2px;">${notUploaded} <span style="font-size: 11px; font-weight: 500; color: #fde68a;">Missing</span></div>
+                            </div>
+
+                            <div style="background: rgba(244,63,94,0.16); border: 1px solid rgba(251,113,133,0.32); border-radius: 10px; padding: 9px 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-size: 10.5px; font-weight: 700; color: #fda4af;">Needs Editing</span>
+                                    <span style="font-size: 10px; font-weight: 800; color: #fecdd3;">${pctNeedsEditing}%</span>
+                                </div>
+                                <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: #ffffff; margin-top: 2px;">${needsEditing} <span style="font-size: 11px; font-weight: 500; color: #fecdd3;">Edits</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div style="margin-top: 12px; height: 8px; background: rgba(2,6,23,0.55); border-radius: 9999px; overflow: hidden; display: flex; padding: 1.5px; border: 1px solid rgba(255,255,255,0.12);">
+                            <div style="width: ${pctCompleted}%; background: #34d399; height: 100%; border-radius: 9999px 0 0 9999px;"></div>
+                            <div style="width: ${pctNeedsEditing}%; background: #fb7185; height: 100%;"></div>
+                            <div style="width: ${pctNotUploaded}%; background: #fbbf24; height: 100%; border-radius: 0 9999px 9999px 0;"></div>
+                        </div>
+                    </div>
+
+                    <!-- 2-Column Mobile-Optimized Teacher Cards Grid -->
+                    <div style="padding: 16px 20px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; align-items: stretch;">
+                        ${cardsHtml}
+                    </div>
+
+                    <!-- Compact Legend Footer -->
+                    <div style="background: #f1f5f9; border-top: 1px solid #e2e8f0; padding: 10px 22px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #475569;">
+                        <div style="display: flex; align-items: center; gap: 14px; font-weight: 700;">
+                            <span style="display: inline-flex; align-items: center; gap: 5px; color: #065f46;">
+                                <span style="width: 8px; height: 8px; border-radius: 9999px; background: #10b981; display: inline-block;"></span> Completed
+                            </span>
+                            <span style="display: inline-flex; align-items: center; gap: 5px; color: #92400e;">
+                                <span style="width: 8px; height: 8px; border-radius: 9999px; background: #f59e0b; display: inline-block;"></span> Not Uploaded
+                            </span>
+                            <span style="display: inline-flex; align-items: center; gap: 5px; color: #9f1239;">
+                                <span style="width: 8px; height: 8px; border-radius: 9999px; background: #f43f5e; display: inline-block;"></span> Needs Editing
+                            </span>
+                        </div>
+                        <div style="font-weight: 600; color: #64748b;">
+                            English Dept. QA • AIS (${escapeHtml(targetGroup)})
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const targetEl = document.getElementById('compact-infographic');
+
+            setTimeout(() => {
+                html2canvas(targetEl, {
+                    scale: 2.2,
+                    useCORS: true,
+                    backgroundColor: "#f8fafc",
+                    logging: false
+                }).then(canvas => {
+                    const dateSlug = new Date().toISOString().slice(0, 10);
+                    const groupSlug = targetGroup.replace(/[^a-z0-9]+/gi, '_');
+                    const safeTitle = state.auditTitle.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '');
+                    const link = document.createElement('a');
+                    link.download = `Schoology_Audit_${groupSlug}_${safeTitle}_${dateSlug}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+
+                    stage.innerHTML = "";
+                    btn.disabled = false;
+                    btnText.textContent = defaultLabel;
+                    showToast(`${targetGroup} compact 2-column report downloaded!`);
+                }).catch(err => {
+                    console.error("Export error:", err);
+                    stage.innerHTML = "";
+                    btn.disabled = false;
+                    btnText.textContent = defaultLabel;
+                    showToast("Failed to generate PNG. Please try again.");
+                });
+            }, 90);
+        }
+
+        // Escape HTML utility
+        function escapeHtml(str) {
+            if (!str) return "";
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Bootstrap application
+        window.addEventListener('DOMContentLoaded', () => {
+            setFormattedDate();
+            loadState();
+            renderTable();
+        });
+    </script>
+</body>
+</html>
