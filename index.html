@@ -526,6 +526,15 @@
         };
 
         // Initialize formatted date
+        function setFormattedDate() {
+            const now = new Date();
+            const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+            const dateEl = document.getElementById('report-date');
+            if (dateEl) {
+                dateEl.textContent = now.toLocaleDateString('en-US', options);
+            }
+        }
+
         // Load state from localStorage (with migration support and E-Number backfill)
         function loadState() {
             try {
@@ -725,7 +734,6 @@
                         <div class="flex items-start justify-between gap-2">
                             <div>
                                 <div class="flex flex-wrap items-center gap-1.5">
-                                    ${teacher.eNumber ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide bg-slate-800 text-white">${escapeHtml(teacher.eNumber)}</span>` : ''}
                                     <span class="font-bold text-slate-900 text-sm leading-snug">${escapeHtml(teacher.name)}</span>
                                     <button 
                                         type="button"
@@ -738,7 +746,24 @@
                                         </svg>
                                     </button>
                                 </div>
-                                <div class="text-xs text-slate-500 mt-0.5 font-medium">${escapeHtml(teacher.email)}</div>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                    ${teacher.eNumber ? `
+                                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide bg-slate-800 text-white">
+                                            <span>${escapeHtml(teacher.eNumber)}</span>
+                                            <button 
+                                                type="button"
+                                                onclick="copyENumber('${escapeHtml(teacher.eNumber)}', this)"
+                                                title="Copy E-Number (${escapeHtml(teacher.eNumber)})"
+                                                class="interactive-control no-print inline-flex items-center justify-center p-0.5 rounded hover:bg-slate-600 text-slate-300 hover:text-white transition cursor-pointer"
+                                                aria-label="Copy ${escapeHtml(teacher.eNumber)}">
+                                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+                                                </svg>
+                                            </button>
+                                        </span>
+                                    ` : ''}
+                                    <span class="text-xs text-slate-500 font-medium">${escapeHtml(teacher.email)}</span>
+                                </div>
                             </div>
                             <button onclick="removeTeacher('${teacher.id}')" title="Remove teacher" class="interactive-control no-print opacity-30 hover:opacity-100 text-slate-400 hover:text-rose-600 p-1 rounded-lg transition cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -870,6 +895,40 @@
             saveState();
             renderTable();
             showToast(`${teacher.name} moved to ${teacher.gradeGroup}`);
+        }
+
+        // Copy Teacher E-Number to Clipboard with Visual Feedback
+        function copyENumber(eNumber, btnEl) {
+            if (!eNumber) return;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = eNumber;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+
+            let copied = false;
+            try {
+                copied = document.execCommand('copy');
+            } catch (err) {
+                console.error('Fallback copy failed:', err);
+            }
+            document.body.removeChild(tempInput);
+
+            if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(eNumber).catch(() => {});
+            }
+
+            if (btnEl) {
+                const originalHtml = btnEl.innerHTML;
+                btnEl.innerHTML = `<svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>`;
+                setTimeout(() => {
+                    btnEl.innerHTML = originalHtml;
+                }, 1200);
+            }
+
+            showToast(`Copied ${eNumber} to clipboard`);
         }
 
         // Update Teacher Audit Status
